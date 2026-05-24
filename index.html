@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workday ERP - Prototipo de Gestión Empresarial</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Panel Lateral (Sidebar) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" class="logo-icon">
+                        <path d="M12 2L2 22h20L12 2zm0 4l6.5 13h-13L12 6z" fill="currentColor"/>
+                    </svg>
+                    <span class="logo-text">Workday<span class="logo-accent">ERP</span></span>
+                </div>
+                <button class="toggle-sidebar-btn" id="toggle-sidebar" aria-label="Colapsar menú">
+                    <svg viewBox="0 0 24 24" class="icon-toggle">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <button class="menu-item active" data-module="finanzas">
+                    <svg class="menu-icon" viewBox="0 0 24 24">
+                        <path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                    </svg>
+                    <span class="menu-text">Finanzas</span>
+                </button>
+                <button class="menu-item" data-module="hcm">
+                    <svg class="menu-icon" viewBox="0 0 24 24">
+                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                    </svg>
+                    <span class="menu-text">HCM (Personal)</span>
+                </button>
+                <button class="menu-item" data-module="nomina">
+                    <svg class="menu-icon" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z" fill="none"/>
+                        <path d="M11.8 10.9c-.8-.8-2-1.3-3.2-1.3-2.5 0-4.5 2-4.5 4.5S6.1 18.6 8.6 18.6c1.2 0 2.4-.5 3.2-1.3l1.4 1.4c-1.2 1.2-2.9 1.9-4.6 1.9-3.6 0-6.5-2.9-6.5-6.5S5 7.6 8.6 7.6c1.7 0 3.4.7 4.6 1.9l-1.4 1.4zm5.7 3.6c0 1.9-1.6 3.5-3.5 3.5s-3.5-1.6-3.5-3.5c0-.8.3-1.6.8-2.1l1.4 1.4c-.1.2-.2.5-.2.7 0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5-.7-1.5-1.5-1.5c-.3 0-.5.1-.7.2l-1.4-1.4c.5-.5 1.3-.8 2.1-.8 1.9 0 3.5 1.6 3.5 3.5z"/>
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                    <span class="menu-text">Nómina</span>
+                </button>
+                <button class="menu-item" data-module="reclutamiento">
+                    <svg class="menu-icon" viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    <span class="menu-text">Reclutamiento</span>
+                </button>
+                <button class="menu-item" data-module="talento">
+                    <svg class="menu-icon" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z" fill="none"/>
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                    <span class="menu-text">Gestión Talento</span>
+                </button>
+                <button class="menu-item" data-module="asistencia">
+                    <svg class="menu-icon" viewBox="0 0 24 24">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    <span class="menu-text">Tiempo y Asist.</span>
+                </button>
+                <button class="menu-item" data-module="gastos">
+                    <svg class="menu-icon" viewBox="0 0 24 24">
+                        <path d="M11.8 10.9c-.8-.8-2-1.3-3.2-1.3-2.5 0-4.5 2-4.5 4.5S6.1 18.6 8.6 18.6c1.2 0 2.4-.5 3.2-1.3l1.4 1.4c-1.2 1.2-2.9 1.9-4.6 1.9-3.6 0-6.5-2.9-6.5-6.5S5 7.6 8.6 7.6c1.7 0 3.4.7 4.6 1.9l-1.4 1.4zm5.7 3.6c0 1.9-1.6 3.5-3.5 3.5s-3.5-1.6-3.5-3.5c0-.8.3-1.6.8-2.1l1.4 1.4c-.1.2-.2.5-.2.7 0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5-.7-1.5-1.5-1.5c-.3 0-.5.1-.7.2l-1.4-1.4c.5-.5 1.3-.8 2.1-.8 1.9 0 3.5 1.6 3.5 3.5z" fill="none"/>
+                        <path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                        <path d="M5 8h2v8H5zm7 0H3c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2h-7L12 6H8v2zm10 12H3V10h18v10z"/>
+                    </svg>
+                    <span class="menu-text">Gastos</span>
+                </button>
+                <button class="menu-item" data-module="inventario">
+                    <svg class="menu-icon" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/>
+                    </svg>
+                    <span class="menu-text">Inventario</span>
+                </button>
+                <button class="menu-item" data-module="planificacion">
+                    <svg class="menu-icon" viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                    <span class="menu-text">Planif. Adaptativa</span>
+                </button>
+                <button class="menu-item" data-module="analisis">
+                    <svg class="menu-icon" viewBox="0 0 24 24">
+                        <path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/>
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/>
+                    </svg>
+                    <span class="menu-text">Análisis y Rep.</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p class="system-time" id="sidebar-time">12:00:00 PM</p>
+                <p class="system-date" id="sidebar-date">24 Mayo, 2026</p>
+            </div>
+        </aside>
+
+        <!-- Contenedor Principal (Main View) -->
+        <main class="main-content">
+            <!-- Barra Superior (Top Bar) -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Abrir menú">
+                        <svg viewBox="0 0 24 24" class="icon-menu">
+                            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                    <div class="search-container">
+                        <svg class="search-icon" viewBox="0 0 24 24">
+                            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                        </svg>
+                        <input type="text" id="global-search" placeholder="Buscar empleados, tareas, informes..." aria-label="Buscador global">
+                        <div id="search-results" class="search-results-dropdown hidden"></div>
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <!-- Selector de Tema (Micro-interactivo) -->
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Alternar modo de luz/oscuridad">
+                        <svg class="sun-icon" viewBox="0 0 24 24">
+                            <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+                        </svg>
+                    </button>
+                    <!-- Notificaciones Widget -->
+                    <div class="notifications-widget">
+                        <button class="notif-btn" id="notif-btn" aria-label="Notificaciones">
+                            <svg viewBox="0 0 24 24" class="icon-notif">
+                                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                            </svg>
+                            <span class="badge">3</span>
+                        </button>
+                        <div class="notifications-dropdown hidden" id="notifications-dropdown">
+                            <div class="dropdown-header">Notificaciones</div>
+                            <div class="dropdown-item">Aviso: Presupuesto Q3 excedido en Marketing.</div>
+                            <div class="dropdown-item">Nómina generada para el periodo actual.</div>
+                            <div class="dropdown-item">Nuevo candidato postulado para Desarrollador Senior.</div>
+                        </div>
+                    </div>
+                    <!-- Perfil de Usuario -->
+                    <div class="profile-widget">
+                        <button class="profile-btn" id="profile-menu-btn">
+                            <div class="profile-avatar">EA</div>
+                            <div class="profile-info-text">
+                                <span class="profile-name">Eduardo Albarrán</span>
+                                <span class="profile-role">Administrador ERP</span>
+                            </div>
+                            <svg class="chevron-down" viewBox="0 0 24 24">
+                                <path d="M7 10l5 5 5-5z"/>
+                            </svg>
+                        </button>
+                        <div class="profile-dropdown hidden" id="profile-dropdown">
+                            <div class="profile-dropdown-header">
+                                <p class="user-fullname">Eduardo Albarrán</p>
+                                <p class="user-email">eduardo.albarran@empresa.com</p>
+                            </div>
+                            <hr>
+                            <a href="#perfil" class="dropdown-link">Mi Cuenta</a>
+                            <a href="#configuracion" class="dropdown-link">Configuración</a>
+                            <hr>
+                            <a href="#" class="dropdown-link logout">Cerrar Sesión (Simulado)</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Contenido del Módulo Activo -->
+            <div class="module-container">
+                
+                <!-- 1. MÓDULO DE FINANZAS -->
+                <section id="modulo-finanzas" class="module-section active">
+                    <div class="module-header-title">
+                        <h2>Módulo de Finanzas</h2>
+                        <p class="subtitle">Resumen contable y transacciones corporativas en tiempo real.</p>
+                    </div>
+                    
+                    <!-- Tarjetas de Balance -->
+                    <div class="dashboard-cards">
+                        <div class="card card-income">
+                            <div class="card-body">
+                                <div class="card-icon-wrapper">
+                                    <svg viewBox="0 0 24 24"><path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/></svg>
+                                </div>
+                                <div class="card-data">
+                                    <span class="card-label">Ingresos Mensuales</span>
+                                    <h3 class="card-value" id="fin-ingresos">$0.00</h3>
+                                    <span class="card-trend trend-up">↑ 12.4% vs mes anterior</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-expense">
+                            <div class="card-body">
+                                <div class="card-icon-wrapper">
+                                    <svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
+                                </div>
+                                <div class="card-data">
+                                    <span class="card-label">Gastos Mensuales</span>
+                                    <h3 class="card-value" id="fin-egresos">$0.00</h3>
+                                    <span class="card-trend trend-down">↓ 3.2% vs mes anterior</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-net">
+                            <div class="card-body">
+                                <div class="card-icon-wrapper">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z" fill="none"/><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                                </div>
+                                <div class="card-data">
+                                    <span class="card-label">Balance Neto</span>
+                                    <h3 class="card-value" id="fin-neto">$0.00</h3>
+                                    <span class="card-trend trend-neutral">Margen saludable: 62%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Listado de Transacciones -->
+                    <div class="panel-section">
+                        <div class="panel-header">
+                            <h3>Historial de Transacciones Recientes</h3>
+                            <button class="btn btn-secondary btn-sm" id="btn-export-finances">Exportar CSV</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Fecha</th>
+                                        <th>Concepto</th>
+                                        <th>Categoría</th>
+                                        <th>Tipo</th>
+                                        <th class="align-right">Monto</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="finances-transactions-body">
+                                    <!-- Dinámico por JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. MÓDULO DE HCM (GESTIÓN DE PERSONAL) -->
+                <section id="modulo-hcm" class="module-section">
+                    <div class="module-header-title">
+                        <h2>Gestión de Personal (HCM)</h2>
+                        <p class="subtitle">Directorio completo de colaboradores de la corporación.</p>
+                    </div>
+                    
+                    <div class="action-bar">
+                        <div class="filters">
+                            <input type="text" id="hcm-search" class="input-field search-box-inline" placeholder="Filtrar por nombre, puesto o depto...">
+                            <select id="hcm-filter-dept" class="input-field select-inline">
+                                <option value="todos">Todos los Departamentos</option>
+                                <option value="Tecnología">Tecnología</option>
+                                <option value="Finanzas">Finanzas</option>
+                                <option value="Operaciones">Operaciones</option>
+                                <option value="Recursos Humanos">Recursos Humanos</option>
+                                <option value="Marketing">Marketing</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="btn-hcm-new">Contratar Empleado</button>
+                    </div>
+
+                    <div class="employees-grid" id="hcm-employees-container">
+                        <!-- Dinámico por JS -->
+                    </div>
+                </section>
+
+                <!-- 3. MÓDULO DE NÓMINA (PAYROLL) -->
+                <section id="modulo-nomina" class="module-section">
+                    <div class="module-header-title">
+                        <h2>Cálculo de Nómina (Payroll)</h2>
+                        <p class="subtitle">Herramienta interactiva para proyectar sueldos y aportes legales.</p>
+                    </div>
+                    
+                    <div class="grid-two-columns">
+                        <!-- Formulario de Simulación -->
+                        <div class="panel-section">
+                            <div class="panel-header">
+                                <h3>Simulador de Cálculo</h3>
+                            </div>
+                            <form id="payroll-simulator-form" class="standard-form">
+                                <div class="form-group">
+                                    <label for="pay-employee">Colaborador</label>
+                                    <select id="pay-employee" class="input-field" required>
+                                        <!-- Dinámico por JS -->
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="pay-hours">Horas Trabajadas</label>
+                                        <input type="number" id="pay-hours" class="input-field" value="160" min="0" max="250" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="pay-rate">Pago por Hora ($)</label>
+                                        <input type="number" id="pay-rate" class="input-field" value="25" min="5" max="200" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="pay-bonuses">Bonificaciones ($)</label>
+                                        <input type="number" id="pay-bonuses" class="input-field" value="150" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="pay-deductions">Otras Deducciones ($)</label>
+                                        <input type="number" id="pay-deductions" class="input-field" value="50" min="0">
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-block" id="btn-calculate-payroll">Calcular Desglose</button>
+                            </form>
+                        </div>
+                        
+                        <!-- Panel de Desglose de Resultados -->
+                        <div class="panel-section payroll-results-panel" id="payroll-results-container">
+                            <div class="panel-header">
+                                <h3>Desglose Salarial Proyectado</h3>
+                            </div>
+                            <div class="payroll-placeholder" id="payroll-placeholder-msg">
+                                <svg viewBox="0 0 24 24" class="placeholder-icon">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                </svg>
+                                <p>Selecciona un empleado y presiona "Calcular Desglose" para proyectar la nómina.</p>
+                            </div>
+                            <div class="payroll-details-content hidden" id="payroll-details-content">
+                                <div class="receipt-header">
+                                    <h4 id="receipt-emp-name">Juan Pérez</h4>
+                                    <p id="receipt-emp-title">Desarrollador Full Stack</p>
+                                </div>
+                                <div class="receipt-body">
+                                    <div class="receipt-row">
+                                        <span>Salario Base (Horas × Tarifa)</span>
+                                        <span class="receipt-value" id="receipt-base">$0.00</span>
+                                    </div>
+                                    <div class="receipt-row">
+                                        <span>Bonos y Comisiones</span>
+                                        <span class="receipt-value text-success" id="receipt-bonus">+$0.00</span>
+                                    </div>
+                                    <div class="receipt-row bold-row">
+                                        <span>Sueldo Bruto</span>
+                                        <span class="receipt-value" id="receipt-gross">$0.00</span>
+                                    </div>
+                                    <hr>
+                                    <div class="receipt-row">
+                                        <span>Seguridad Social (4.5%)</span>
+                                        <span class="receipt-value text-danger" id="receipt-soc-sec">-$0.00</span>
+                                    </div>
+                                    <div class="receipt-row">
+                                        <span>Impuesto sobre la Renta (15%)</span>
+                                        <span class="receipt-value text-danger" id="receipt-tax">-$0.00</span>
+                                    </div>
+                                    <div class="receipt-row">
+                                        <span>Deducciones Adicionales</span>
+                                        <span class="receipt-value text-danger" id="receipt-ded">-50.00</span>
+                                    </div>
+                                    <hr>
+                                    <div class="receipt-row bold-row final-row">
+                                        <span>Sueldo Neto a Recibir</span>
+                                        <span class="receipt-value net-value" id="receipt-net">$0.00</span>
+                                    </div>
+                                </div>
+                                <div class="receipt-actions">
+                                    <button class="btn btn-secondary btn-sm" id="btn-payroll-approve">Aprobar Pago</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. MÓDULO DE RECLUTAMIENTO -->
+                <section id="modulo-reclutamiento" class="module-section">
+                    <div class="module-header-title">
+                        <h2>Tablero de Reclutamiento</h2>
+                        <p class="subtitle">Flujo de contratación de candidatos en tiempo real (Kanban).</p>
+                    </div>
+
+                    <div class="kanban-board">
+                        <!-- Columna: Postulados -->
+                        <div class="kanban-column" id="col-postulados">
+                            <div class="kanban-column-header">
+                                <h3>Postulados</h3>
+                                <span class="badge count-badge" id="badge-postulados">0</span>
+                            </div>
+                            <div class="kanban-cards-container" data-stage="postulado">
+                                <!-- Cards dinámicas -->
+                            </div>
+                        </div>
+
+                        <!-- Columna: En Entrevista -->
+                        <div class="kanban-column" id="col-entrevista">
+                            <div class="kanban-column-header">
+                                <h3>En Entrevista</h3>
+                                <span class="badge count-badge" id="badge-entrevista">0</span>
+                            </div>
+                            <div class="kanban-cards-container" data-stage="entrevista">
+                                <!-- Cards dinámicas -->
+                            </div>
+                        </div>
+
+                        <!-- Columna: Ofertados -->
+                        <div class="kanban-column" id="col-ofertados">
+                            <div class="kanban-column-header">
+                                <h3>Ofertados</h3>
+                                <span class="badge count-badge" id="badge-ofertados">0</span>
+                            </div>
+                            <div class="kanban-cards-container" data-stage="ofertado">
+                                <!-- Cards dinámicas -->
+                            </div>
+                        </div>
+
+                        <!-- Columna: Contratados -->
+                        <div class="kanban-column" id="col-contratados">
+                            <div class="kanban-column-header">
+                                <h3>Contratados</h3>
+                                <span class="badge count-badge" id="badge-contratados">0</span>
+                            </div>
+                            <div class="kanban-cards-container" data-stage="contratado">
+                                <!-- Cards dinámicas -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. MÓDULO DE GESTIÓN DE TALENTO -->
+                <section id="modulo-talento" class="module-section">
+                    <div class="module-header-title">
+                        <h2>Evaluación del Desempeño y Talento</h2>
+                        <p class="subtitle">Objetivos y nivel de rendimiento corporativo por departamento.</p>
+                    </div>
+
+                    <div class="grid-two-columns">
+                        <!-- Barra de evaluación de rendimiento general -->
+                        <div class="panel-section">
+                            <div class="panel-header">
+                                <h3>Desempeño Promedio por Departamento</h3>
+                            </div>
+                            <div class="dept-performance-list" id="dept-perf-list">
+                                <!-- Dinámico por JS -->
+                            </div>
+                        </div>
+
+                        <!-- Objetivos individuales / Grupales -->
+                        <div class="panel-section">
+                            <div class="panel-header">
+                                <h3>Objetivos Estratégicos</h3>
+                            </div>
+                            <div class="objectives-list" id="objectives-container">
+                                <!-- Dinámico por JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. MÓDULO DE TIEMPO Y ASISTENCIA -->
+                <section id="modulo-asistencia" class="module-section">
+                    <div class="module-header-title">
+                        <h2>Tiempo y Asistencia</h2>
+                        <p class="subtitle">Registro de jornada y control horario en vivo.</p>
+                    </div>
+
+                    <div class="grid-two-columns">
+                        <!-- Reloj y Botones -->
+                        <div class="panel-section card-clock-in">
+                            <div class="panel-header text-center">
+                                <h3>Marcador de Jornada</h3>
+                            </div>
+                            <div class="clock-display-container">
+                                <div class="digital-clock" id="digital-clock">14:00:00</div>
+                                <div class="digital-date" id="digital-date">Domingo, 24 de Mayo</div>
+                            </div>
+                            
+                            <div class="clock-status-indicator" id="clock-status-indicator">
+                                <span class="status-dot dot-red"></span> Fuera de servicio (Sin iniciar)
+                            </div>
+                            
+                            <div class="clock-actions-row">
+                                <button class="btn btn-success btn-lg" id="btn-clock-in">
+                                    <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                    Marcar Entrada
+                                </button>
+                                <button class="btn btn-danger btn-lg" id="btn-clock-out" disabled>
+                                    <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                    Marcar Salida
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bitácora del Día -->
+                        <div class="panel-section">
+                            <div class="panel-header">
+                                <h3>Registro Diario de Asistencia</h3>
+                            </div>
+                            <div class="attendance-log-container">
+                                <ul class="attendance-log-list" id="attendance-log">
+                                    <li class="log-empty">No hay eventos marcados el día de hoy.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. MÓDULO DE GASTOS -->
+                <section id="modulo-gastos" class="module-section">
+                    <div class="module-header-title">
+                        <h2>Reembolso de Gastos</h2>
+                        <p class="subtitle">Creación de reportes de viáticos e historial de solicitudes.</p>
+                    </div>
+
+                    <div class="grid-two-columns">
+                        <!-- Formulario de solicitud -->
+                        <div class="panel-section">
+                            <div class="panel-header">
+                                <h3>Crear Reporte de Viático</h3>
+                            </div>
+                            <form id="expense-report-form" class="standard-form">
+                                <div class="form-group">
+                                    <label for="exp-category">Categoría de Gasto</label>
+                                    <select id="exp-category" class="input-field" required>
+                                        <option value="" disabled selected>Selecciona categoría...</option>
+                                        <option value="Transporte">Transporte / Vuelos</option>
+                                        <option value="Hospedaje">Hospedaje</option>
+                                        <option value="Alimentación">Alimentación</option>
+                                        <option value="Suministros">Suministros de Oficina</option>
+                                        <option value="Otros">Otros</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="exp-amount">Monto del Gasto ($)</label>
+                                    <input type="number" id="exp-amount" class="input-field" placeholder="0.00" min="1" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="exp-desc">Descripción / Justificación</label>
+                                    <textarea id="exp-desc" class="input-field textarea-field" rows="4" placeholder="Describa el motivo del gasto y departamento..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block" id="btn-submit-expense">Enviar Reclamación</button>
+                            </form>
+                        </div>
+
+                        <!-- Historial de Reembolsos -->
+                        <div class="panel-section">
+                            <div class="panel-header">
+                                <h3>Historial de Solicitudes</h3>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Categoría</th>
+                                            <th>Monto</th>
+                                            <th>Descripción</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="expenses-table-body">
+                                        <!-- Dinámico por JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. MÓDULO DE INVENTARIO -->
+                <section id="modulo-inventario" class="module-section">
+                    <div class="module-header-title">
+                        <h2>Inventario de Bienes y Suministros</h2>
+                        <p class="subtitle">Registro de bienes físicos de la empresa y alertas de reabastecimiento.</p>
+                    </div>
+
+                    <div class="action-bar">
+                        <div class="filters">
+                            <input type="text" id="inventory-search" class="input-field search-box-inline" placeholder="Buscar por nombre de insumo o código...">
+                            <select id="inventory-filter-status" class="input-field select-inline">
+                                <option value="todos">Todos los Estados</option>
+                                <option value="ok">Stock Óptimo</option>
+                                <option value="bajo">Stock Bajo</option>
+                                <option value="agotado">Agotado</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary" id="btn-inventory-reorder">Generar Reorden Automática</button>
+                    </div>
+
+                    <div class="panel-section">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Artículo</th>
+                                        <th>Categoría</th>
+                                        <th>Stock Mínimo</th>
+                                        <th>Stock Actual</th>
+                                        <th>Estado</th>
+                                        <th>Ubicación</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-table-body">
+                                    <!-- Dinámico por JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. MÓDULO DE PLANIFICACIÓN ADAPTATIVA -->
+                <section id="modulo-planificacion" class="module-section">
+                    <div class="module-header-title">
+                        <h2>Planificación Adaptativa</h2>
+                        <p class="subtitle">Simulador predictivo de presupuestos trimestrales contra límites corporativos.</p>
+                    </div>
+
+                    <div class="grid-two-columns">
+                        <!-- Configuración de Presupuestos -->
+                        <div class="panel-section">
+                            <div class="panel-header">
+                                <h3>Presupuesto por Departamento (Anual)</h3>
+                            </div>
+                            <form id="adaptive-planning-form" class="standard-form">
+                                <div class="form-group">
+                                    <label for="plan-dept">Departamento</label>
+                                    <select id="plan-dept" class="input-field" required>
+                                        <option value="Tecnología">Tecnología</option>
+                                        <option value="Finanzas">Finanzas</option>
+                                        <option value="Operaciones">Operaciones</option>
+                                        <option value="Recursos Humanos">Recursos Humanos</option>
+                                        <option value="Marketing">Marketing</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="plan-limit">Límite Presupuestario Anual ($)</label>
+                                    <input type="number" id="plan-limit" class="input-field" value="250000" min="10000" step="5000">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="plan-q1">Proyección Q1 ($)</label>
+                                        <input type="number" id="plan-q1" class="input-field projection-input" value="60000" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="plan-q2">Proyección Q2 ($)</label>
+                                        <input type="number" id="plan-q2" class="input-field projection-input" value="55000" min="0">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="plan-q3">Proyección Q3 ($)</label>
+                                        <input type="number" id="plan-q3" class="input-field projection-input" value="70000" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="plan-q4">Proyección Q4 ($)</label>
+                                        <input type="number" id="plan-q4" class="input-field projection-input" value="62000" min="0">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Estado y Alertas Visuales -->
+                        <div class="panel-section flex-col-justify-between">
+                            <div class="panel-header">
+                                <h3>Análisis de Cumplimiento Financiero</h3>
+                            </div>
+                            <div class="planning-report-container">
+                                <div class="total-bar-container">
+                                    <div class="label-row">
+                                        <span>Proyectado Total</span>
+                                        <span id="plan-total-val">$0.00</span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar-fill" id="plan-progress-fill" style="width: 0%;"></div>
+                                    </div>
+                                    <div class="label-row budget-limit-row">
+                                        <span>Límite Permitido</span>
+                                        <span id="plan-limit-val">$250,000.00</span>
+                                    </div>
+                                </div>
+
+                                <div class="alert-box alert-success" id="planning-alert">
+                                    <div class="alert-icon-wrapper">
+                                        <svg viewBox="0 0 24 24" id="alert-svg-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                    </div>
+                                    <div class="alert-content">
+                                        <h4 id="alert-title">Presupuesto Aprobado</h4>
+                                        <p id="alert-desc">La suma proyectada para el año se encuentra dentro de los márgenes corporativos aceptables.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10. MÓDULO DE ANÁLISIS Y REPORTES (ANALYTICS) -->
+                <section id="modulo-analisis" class="module-section">
+                    <div class="module-header-title">
+                        <h2>Análisis y Reportes (Analytics)</h2>
+                        <p class="subtitle">KPIs estratégicos de rendimiento y tendencias organizacionales.</p>
+                    </div>
+
+                    <div class="dashboard-cards">
+                        <div class="card card-kpi">
+                            <div class="card-body">
+                                <div class="card-data">
+                                    <span class="card-label">Eficiencia Operativa</span>
+                                    <h3 class="card-value">94.8%</h3>
+                                    <span class="card-trend trend-up">↑ +2.1% este mes</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-kpi">
+                            <div class="card-body">
+                                <div class="card-data">
+                                    <span class="card-label">Tasa de Rotación</span>
+                                    <h3 class="card-value">2.4%</h3>
+                                    <span class="card-trend trend-down">↓ -0.8% anual</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-kpi">
+                            <div class="card-body">
+                                <div class="card-data">
+                                    <span class="card-label">Cumplimiento Metas</span>
+                                    <h3 class="card-value">87.5%</h3>
+                                    <span class="card-trend trend-up">↑ +5.0% vs Q1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-two-columns">
+                        <!-- Canvas Gráfico 1: Tendencia Financiera -->
+                        <div class="panel-section">
+                            <div class="panel-header">
+                                <h3>Tendencia Trimestral de Ingresos y Gastos ($)</h3>
+                                <div class="chart-legend">
+                                    <span class="legend-dot dot-income"></span> Ingresos
+                                    <span class="legend-dot dot-expense"></span> Gastos
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-finances" class="canvas-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Canvas Gráfico 2: Distribución de Personal -->
+                        <div class="panel-section">
+                            <div class="panel-header">
+                                <h3>Dotación de Personal por Departamento</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-hcm" class="canvas-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
